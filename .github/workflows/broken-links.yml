@@ -44,6 +44,26 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Collect links used by the Research and Teaching templates
+        run: |
+          ruby -ryaml -e '
+            talks = YAML.safe_load(File.read("_data/talks.yml"))
+            groups = YAML.safe_load(File.read("_data/teaching.yml"))
+            urls = talks.map { |t| t["url"] }
+            urls += talks.flat_map { |t| t.fetch("venues") }.map { |v| v["venue_url"] }
+            terms = groups.flat_map { |g| g.fetch("semesters") }
+            urls += terms.flat_map { |t| t.fetch("courses") }.map { |c| c["url"] }
+            urls.compact.uniq.each { |url| puts "- <#{url}>" }
+          ' > academic-links.md
+      - name: Check CQU separately because it challenges automated requests
+        run: |
+          status=$(curl --silent --show-error --location --max-time 30 --output /dev/null --write-out '%{http_code}' https://sci.cqu.edu.cn/)
+          case "$status" in
+            200) ;;
+            412) echo "::warning::CQU returned HTTP 412. Verify the faculty link in a browser." ;;
+            *) echo "::error::CQU returned HTTP $status"; exit 1 ;;
+          esac
+
       - name: Link Checker 🔗
         uses: lycheeverse/lychee-action@v2.1.0
         with:
@@ -59,6 +79,8 @@ jobs:
             --exclude-path _books/the_godfather.md
             --exclude 'https://www.pnas.org/doi/10.1073/pnas.2311436121'
             --exclude 'http://www.simis.cn/'
+            --exclude '^https://sci\.cqu\.edu\.cn/$'
+            --exclude '^file://.*/_pages/%7B%7B.*%7D%7D$'
             --verbose
             --no-progress
             './**/*.md'
