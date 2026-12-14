@@ -28,7 +28,7 @@
     venue_url: http://www.simis.cn/
   - name: The Tsinghua Sanya International Mathematics Forum
     city: Sanya
-    venue_url: http://www.tsimf.cn/
+    venue_url: https://tsimf.tsinghua.edu.cn/
 - date: 2024-10
   title: Interactions of Statistics and Geometry (ISAG) II
   url: https://ims.nus.edu.sg/events/isagii/

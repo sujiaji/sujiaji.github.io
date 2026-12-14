@@ -55,20 +55,12 @@ jobs:
             urls += terms.flat_map { |t| t.fetch("courses") }.map { |c| c["url"] }
             urls.compact.uniq.each { |url| puts "- <#{url}>" }
           ' > academic-links.md
-      - name: Check CQU separately because it challenges automated requests
-        run: |
-          status=$(curl --silent --show-error --location --max-time 30 --output /dev/null --write-out '%{http_code}' https://sci.cqu.edu.cn/)
-          case "$status" in
-            200) ;;
-            412) echo "::warning::CQU returned HTTP 412. Verify the faculty link in a browser." ;;
-            *) echo "::error::CQU returned HTTP $status"; exit 1 ;;
-          esac
 
       - name: Link Checker 🔗
         uses: lycheeverse/lychee-action@v2.1.0
         with:
           fail: true
-          # removed md files that include liquid tags
+          # Check data URLs above instead of Liquid placeholders. Skip the CQU faculty homepage, which rejects automated requests.
           args: >-
             --user-agent 'curl/7.54'
             --exclude-path README.md
