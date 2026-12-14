@@ -2,17 +2,45 @@
 layout: page
 permalink: /teaching/
 title: Teaching
-description: #Materials for courses you taught. Replace this text with your description.
 nav: true
 nav_order: 6
 ---
 
-### As a teaching assistant @ NUS:
-
-*   18-19 SS: ST2131
-*   19-20 FW: ST4231
-*   19-20 SS: ST2131 ST3239
-*   20-21 FW: ST2334 ST5225
-*   20-21 SS: ST2334 ST3232
-*   21-22 FW: ST5213 DSA1101
-*   21-22 SS: ST2334 DSA1101 ST2137
+{% for group in site.data.teaching %}
+<section class="mb-4">
+  <h3>{{ group.institution | escape }}</h3>
+  <p class="text-muted">{{ group.role | escape }}</p>
+  <div class="table-responsive">
+    <table class="table table-sm">
+      <thead>
+        <tr>
+          <th scope="col">Semester</th>
+          <th scope="col">Code</th>
+          <th scope="col">Course</th>
+        </tr>
+      </thead>
+      {% for term in group.semesters %}
+        <tbody>
+          {% for course in term.courses %}
+            <tr>
+              {% if forloop.first %}
+                <th scope="rowgroup" rowspan="{{ term.courses.size }}" class="text-nowrap font-weight-normal">
+                  {{ term.semester | replace: '-', '–' | escape }}
+                </th>
+              {% endif %}
+              <td>{{ course.code | escape }}</td>
+              <td>
+                {% if course.url %}
+                  <a href="{{ course.url | escape }}">{{ course.name | escape }}</a>
+                {% else %}
+                  {{ course.name | escape }}
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      {% endfor %}
+    </table>
+  </div>
+</section>
+{% endfor %}

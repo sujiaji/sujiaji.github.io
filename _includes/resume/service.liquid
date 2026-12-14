@@ -1,0 +1,7 @@
+<ul class="card-text font-weight-light list-group list-group-flush">
+  {% for item in data[1] %}
+    <li class="list-group-item">
+      <strong>{{ item.role | escape }}</strong> &mdash; {{ item.journals | join: ', ' | escape }}
+    </li>
+  {% endfor %}
+</ul>

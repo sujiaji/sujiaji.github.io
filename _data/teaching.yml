@@ -1,0 +1,51 @@
+# Generated from Academic_CV/data/teaching.yaml by scripts/sync.py
+- institution: Chongqing University
+  role: Teaching assistant
+  semesters:
+  - semester: 2026-27 Sem 1
+    courses:
+    - code: MATH10113
+      name: Calculus I
+- institution: National University of Singapore
+  role: Teaching assistant
+  semesters:
+  - semester: 2021-22 Sem 2
+    courses:
+    - code: ST2334
+      name: Probability and Statistics
+    - code: DSA1101
+      name: Introduction to Data Science
+    - code: ST2137
+      name: Statistical Computing and Programming
+  - semester: 2021-22 Sem 1
+    courses:
+    - code: ST5213
+      name: Advanced Categorical Data Analysis
+    - code: DSA1101
+      name: Introduction to Data Science
+  - semester: 2020-21 Sem 2
+    courses:
+    - code: ST2334
+      name: Probability and Statistics
+    - code: ST3232
+      name: Design and Analysis of Experiments
+  - semester: 2020-21 Sem 1
+    courses:
+    - code: ST2334
+      name: Probability and Statistics
+    - code: ST5225
+      name: Statistical Analysis of Networks
+  - semester: 2019-20 Sem 2
+    courses:
+    - code: ST2131
+      name: Probability
+    - code: ST3239
+      name: Survey Methodology
+  - semester: 2019-20 Sem 1
+    courses:
+    - code: ST4231
+      name: Computer Intensive Statistical Methods
+  - semester: 2018-19 Sem 2
+    courses:
+    - code: ST2131
+      name: Probability

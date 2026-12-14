@@ -1,0 +1,47 @@
+# Generated from Academic_CV/data/talks.yaml by scripts/sync.py
+- date: 2027-01
+  title: Annual International Congress of Chinese Mathematicians
+  venues:
+  - name: ICCM 2026
+    city: Shanghai
+- date: 2026-06
+  title: Chinese Association for Applied Statistics
+  venues:
+  - name: Lanzhou University
+    city: Lanzhou
+- date: 2025-10
+  title: Manifold Fitting and Principal Nested Submanifolds
+  venues:
+  - name: College of Mathematics and Statistics, Chongqing University
+    city: Chongqing
+- date: 2025-05
+  title: YMSC Statistical Seminar
+  venues:
+  - name: Yau Mathematical Sciences Center, Tsinghua University
+    city: Beijing
+- date: 2025-01
+  title: The Second Symposium of Geometry and Statistics in China
+  url: https://zhigang-yao.github.io/events/iccm-satellite-24
+  venues:
+  - name: Shanghai Institute for Mathematics and Interdisciplinary Sciences
+    city: Shanghai
+    venue_url: http://www.simis.cn/
+  - name: The Tsinghua Sanya International Mathematics Forum
+    city: Sanya
+    venue_url: http://www.tsimf.cn/
+- date: 2024-10
+  title: Interactions of Statistics and Geometry (ISAG) II
+  url: https://ims.nus.edu.sg/events/isagii/
+  venues:
+  - name: Institute for Mathematical Sciences, National University of Singapore
+    city: Singapore
+- date: 2024-06
+  title: 'Summer Seminar Series: Statistics + Geometry + X'
+  venues:
+  - name: Shanghai Institute for Mathematics and Interdisciplinary Sciences
+    city: Shanghai
+- date: 2023-07
+  title: Estimating Adsorption-isotherm Parameters
+  venues:
+  - name: School of Mathematics and Statistics, Beijing Institute of Technology
+    city: Beijing

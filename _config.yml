@@ -197,6 +197,7 @@ kramdown:
 # Includes & excludes
 include: ["_pages"]
 exclude:
+  - AGENTS.md
   - bin/
   - CONTRIBUTING.md
   - CUSTOMIZE.md
@@ -466,6 +467,7 @@ jsonresume:
   - projects
   - volunteer
   - awards
+  - service
   - certificates
   - skills
   - languages
